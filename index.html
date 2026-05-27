@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0c0d12" />
+<title>Loop Pad — voice launchpad</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>&#127899; LOOP&nbsp;PAD</h1>
+    <p>Record your voice, bind it to keys, loop it, perform it, save it.</p>
+  </div>
+  <div class="toolbar">
+    <button id="load-kit" class="tool">&#129345; Load drum kit</button>
+    <button id="rec-session" class="tool rec-session">&#9679; Record performance</button>
+    <button id="stop-all" class="tool">&#9632; Stop all loops</button>
+    <label class="vol-label">Master volume
+      <input id="master-vol" type="range" min="0" max="1" step="0.01" value="0.9" />
+    </label>
+  </div>
+</header>
+
+<main>
+  <section id="grid" aria-label="Launchpad"></section>
+
+  <section class="panel">
+    <h2>&#127908; Performance recordings</h2>
+    <p class="hint">Press <b>&#9679; Record performance</b>, play your pads, then press <b>&#9632; Stop</b>. Everything you play is captured into one track. Recordings are saved in this browser and can be downloaded as audio files.</p>
+    <ul id="session-list"></ul>
+  </section>
+
+  <section class="panel how">
+    <h2>How to play</h2>
+    <ul>
+      <li><b>Trigger a pad</b> &mdash; tap or click it. On a keyboard the grid maps to rows <kbd>1 2 3 4</kbd> / <kbd>Q W E R</kbd> / <kbd>A S D F</kbd> / <kbd>Z X C V</kbd>. On a phone you can play multiple pads at once with multiple fingers.</li>
+      <li><b>Record your voice</b> &mdash; tap the <span class="g">&#9679;</span> button on a pad, talk / sing / beatbox, then tap it again (or <kbd>Esc</kbd>) to stop. That pad now plays your sound.</li>
+      <li><b>Loop</b> &mdash; tap the <span class="g">&#8734;</span> button on a pad. Looping pads toggle on/off each time you trigger them, so you can layer them like Fred again. <kbd>Esc</kbd> or "Stop all loops" stops everything at once.</li>
+      <li><b>Save &amp; reuse</b> &mdash; pads and recordings are stored automatically in this browser, so your kit is here next time. Use the <span class="g">&#8595;</span> button to export a single sample as an audio file.</li>
+      <li><b>On your phone?</b> See <code>README.txt</code> &mdash; you'll need an HTTPS URL (drop the folder onto <i>netlify.com/drop</i> for the fastest path).</li>
+    </ul>
+  </section>
+</main>
+
+<div id="banner"></div>
+<script src="app.js"></script>
+</body>
+</html>
