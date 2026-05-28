@@ -17,7 +17,7 @@
     <p>Record your voice, bind it to keys, loop it, perform it, save it.</p>
   </div>
   <div class="toolbar">
-    <button id="load-kit" class="tool">&#129345; Load drum kit</button>
+    <button id="kits-btn" class="tool">&#127899; Kits</button>
     <button id="rec-session" class="tool rec-session">&#9679; Record performance</button>
     <button id="stop-all" class="tool">&#9632; Stop all loops</button>
     <label class="vol-label">Master volume
@@ -25,6 +25,19 @@
     </label>
   </div>
 </header>
+
+<div id="tempo-bar">
+  <span id="metro-dot" title="Metronome"></span>
+  <label class="tempo-field">
+    <span>BPM</span>
+    <input id="bpm-input" type="number" min="40" max="240" step="1" value="120" inputmode="numeric" />
+  </label>
+  <button id="tap-btn" class="tempo-btn" title="Tap 2 or more times to set the tempo">TAP</button>
+  <label class="tempo-switch">
+    <input type="checkbox" id="sync-toggle" checked />
+    <span>Sync loops &amp; recording to grid</span>
+  </label>
+</div>
 
 <main>
   <section id="grid" aria-label="Launchpad"></section>
@@ -48,6 +61,26 @@
 </main>
 
 <div id="banner"></div>
+
+<div id="kit-sheet">
+  <div class="sheet-bg"></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2>Kits</h2>
+      <button id="kit-close" class="mini">Close</button>
+    </div>
+    <p class="hint">A <b>kit</b> is the contents of all 16 pads &mdash; the sounds, names, loop and volume settings. Save your current pads as a new kit, or load a built-in / saved one (this overwrites everything currently on the pads).</p>
+    <div class="kit-save-row">
+      <input id="kit-name" type="text" placeholder="Name your kit..." maxlength="40" autocomplete="off" />
+      <button id="kit-save" class="tool">&#128190; Save current pads</button>
+    </div>
+    <h3>Built-in</h3>
+    <ul id="kit-builtin" class="kit-list"></ul>
+    <h3>Your saved kits</h3>
+    <ul id="kit-saved" class="kit-list"></ul>
+  </div>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>
